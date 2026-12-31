@@ -1,5 +1,5 @@
 ---
-name: android-native-jni-reverse
+name: fanqie-native-jni-reverse
 description: Reverse-engineer Android APK native libraries (.so) offline, especially obfuscated signing/security libs that register JNI methods dynamically (JNI_OnLoad + RegisterNatives, metasec/libmetasec_ml style). Use whenever the task is to figure out what an Android .so does, drive its JNI_OnLoad or native methods under Unicorn/QEMU, capture RegisterNatives, map Java↔native command tables with jadx, emulate a signing/decrypt routine without a device, or recover APK request-signing headers (x-argus/x-gorgon/x-ladon/x-medusa/x-helios style) and port them to a client implementation. Triggers include "逆向 .so", "JNI_OnLoad 驱动", "Unicorn 仿真 so", "RegisterNatives 截获", "jadx 反编译", "signing library / 签名库", "native 库静态分析", "签名头算法", "升级客户端签名".
 ---
 
