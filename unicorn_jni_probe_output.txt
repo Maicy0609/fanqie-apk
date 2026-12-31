@@ -1,0 +1,12 @@
+libmetasec_ml.so: exports=['JNI_OnLoad']
+  relocations={1027: 16891, 257: 104, 1025: 4, 1026: 135} stubs=145
+  JNI_OnLoad(zeroed fake JavaVM): UcError: Invalid memory read (UC_ERR_READ_UNMAPPED) pc=0x102920bc
+  stub hits={'pthread_mutex_lock': 4, 'syscall': 2, 'pthread_mutex_unlock': 4, 'malloc': 40, 'pthread_mutex_init': 3, 'memset': 23, 'clock_gettime': 1, 'strlen': 1, 'memcpy': 1, 'pthread_once': 2, 'pthread_key_create': 1, 'pthread_getspecific': 11, 'pthread_setspecific': 11, '__cxa_thread_atexit_impl': 3} unhandled={'syscall': 2, 'pthread_mutex_init': 3, 'clock_gettime': 1, '__cxa_thread_atexit_impl': 3} unhandled_first_args={'syscall': [178, 178], 'pthread_mutex_init': [554172584, 554172632, 554172744], 'clock_gettime': [0], '__cxa_thread_atexit_impl': [271129416, 271129416, 271129416]} faults=[{'access': 19, 'address': '0x0', 'pc': '0x102920bc'}]
+libdragon_crypt.so: exports=['JNI_OnLoad']
+  relocations={1027: 299, 257: 9, 1025: 1, 1026: 15} stubs=15
+  JNI_OnLoad(zeroed fake JavaVM): UcError: Invalid memory read (UC_ERR_READ_UNMAPPED) pc=0x10008f58
+  stub hits={} unhandled={} unhandled_first_args={} faults=[{'access': 19, 'address': '0x30', 'pc': '0x10008f58'}]
+libEncryptor.so: exports=['JNI_OnLoad']
+  relocations={1027: 21, 1025: 6, 1026: 11} stubs=14
+  JNI_OnLoad(zeroed fake JavaVM): UcError: Invalid memory read (UC_ERR_READ_UNMAPPED) pc=0x10001444
+  stub hits={} unhandled={} unhandled_first_args={} faults=[{'access': 19, 'address': '0x30', 'pc': '0x10001444'}]

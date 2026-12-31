@@ -1,0 +1,70 @@
+{
+ "s0": {
+  "url": "https://api.fqnovel.com/reading/bookapi/book/?aid=1967&version_code=74732&version_name=7.4.7.32&device_id=7501234567890",
+  "headers": {
+   "X-Argus": "B/FTZQ==",
+   "X-Gorgon": "840470eb00008403c79dfb306055662421a60fbb58a47b89e53e",
+   "X-Helios": "30QAAFsLfuMt92qBNQHH6JJUD6CfomSH5Fh1xqmxsUcQ7ROi",
+   "X-Khronos": "1700000007",
+   "X-Ladon": "H2mm7w==",
+   "X-Medusa": "AvFTZSq6HK9OhF4mOET9SSWcnzNHSwABUpmPIAAEgVwPGDqA3JJkgQl1JT4XP1PDYR9aB8koJU8URTdF1aVs0a7YDZrk0FT9fvleij2IVXMDHiCacXWMaMyzbltnlGHybFqD8AmgG2nGrSzEhsRF/RTA+XbYOuSVttazycfIO/5YG7S9BEe8Am4tetrTEzPkhO6LwP9T7No6oqgWVMnBoO1N4D4V/4lMvcErOCV3klJqs8Y+wExHk6aAh9iIyB00zoCKNnvxSf9phgynVkvSebhoFm2bS02iW4Zc/jKET86zKIP9+7WoeyrCeCI9LHeUy/F3/4uD1/Rc1fLPxzGWTsCBzHIXImwppvUy7yQJLcdqG9CbE72Sj7YdT89m1ziLZL+jZmTg6sKZm51pqYLpxel9bXTnWTCnJustXTrgekCPxNc1fkDW5vXkhUJmaziRZ3POnHvHaZibl6yV1z+XYBH1namVrLl/WNpUNG9/cYDHWHs0lLMmduJjvQc+sqFJFVrN4TAu4vbvvF25fqbftIbT+jIqKmUA8wfCL9U3dx9I9zq/t6+11/btec9SKW1GAf05P3c8Fo5iGGuzSWIYVdI5+8KcVesv1uErcWRhTswVrfBILd/n4ztmmk0Jpl7Z1ueN0tPUsdgx6ac21ubWFZoeJ9yq/ofrfhz0220auJKJzPuPPJXdeEg1aayvDEPApV8wdZ0KOWnutKnkzAoeWJoev2sWUDYOxbtopvv0DxbnYiqElVXVjfGAC4a3o4XBxGpfoiMSM/2fzCli93nLoHHScDHYqcoC6bBukVUtxmms5rtZWR/yWwteok/E9xKHN6eCT2HkFZez1ZNogwnNzpAsYW+JU3x+7bDV/b5UpLHU8lRL8JBEi+/vXYziVm4aTdqDD5PDq4dpLVGBoKawcG4ZQxOCdqDmxMJ5UhwmaVv8jsBSXKY0Kbr5vRbtHv//////////AAA="
+  },
+  "rand": [
+   17631,
+   11313,
+   19271,
+   8335
+  ]
+ },
+ "s1": {
+  "url": "https://api.fqnovel.com/reading/bookapi/book/?aid=1967&version_code=74732&version_name=7.4.7.32&device_id=7501234567890",
+  "headers": {
+   "X-Argus": "bPFTZQ==",
+   "X-Gorgon": "840410740000fd049b482a9a1ccee4e2c9bf6e0b8a6f65a6f169",
+   "X-Helios": "qmQAAN3Wkzbv5KMeuiYcZN70gEBhcrQ8xqJTNX6KsQGPp8uq",
+   "X-Khronos": "1700000108",
+   "X-Ladon": "ABtosA==",
+   "X-Medusa": "afFTZUG6HK8lhF4mU0T9SU6cnzMjJQABK9kDPhAEAVwOGLhLFGAc4iz0taGwgVTk3YBKdxU9/CXXdhPYFtFRYkEN7QDHlyAymsIX2rm7FylFE8jc1LUyLKd5/i5bUkyLiZ6dbYjGNIwm3G2LS3aYDJfmKh4EKkVPZBvw/KbYOHSYm5Z/vM7EAjTWod/fP0Z33kx4CfMJF8WuDjd30b3yZjZGTdiiW/KHGJN4Iv0Q7tpccWzX7lvsJ63PkoDXgQYaWvEqg6ZAxXSBVl0FFyAL/v9sqONJgdiQHoH8au2fgNnTIal5MxmxqzuIpKRLxn3IRc7EGarGsKsqNU1cWZbpT5bqBYl+GY/xGf+Y/rv58zTaR/GIVvKb6SS88Q5YdS3lDfVCCoSIDWobJTroFFgQ98UBreNmjMWV5FPgB8wx/aiXifzcAOX5KVLz3WrCOvQCYyhQkZGlcMHIHEZQBBmdbrNE9Xike4xUIoc2l6yWbAoKBD2JoxZHhzVDBhWEP3G+NJUcBzel8KTXXuX6yBtx+MuavVobqBF3K64J3vu4N3j16sO45IvQYIq4dUdkhPzsRW04uDlgQVZzGyObApJkbK7Pk+Siz5MbLPseg3iUrSNpp8TBj7eo9bgBUR2e/ihF9RAGE0fVkX879gtWEacFKmkrMDC08fdl2TtEjHOfKem7vBRp+KjkqBt+5uZg8fYJhl8/riYtDvrpPYGIXF36FXLcL4TRdmlmWV2tHCYbm2309yU5q2Hf5wsdgrJL6mS04Q4jMEadgyo+eiOODEViiOGdZWJcZlFd0brEgG2MP7fviV81UrdeQyBDdBjqB3HIdsfOzB/CFjBYgDwoGAXBc9H8w8X3T50iyxjfDgFsmunmwS4c3/QEHV9LgdktlXpRXXN/3RFVyApVYrxH9ssuisPuv2CNAsEDKYxs6X1MbAy8MDd23CssWUM6mOyW//////////8AAA=="
+  },
+  "rand": [
+   25770,
+   22021,
+   9507,
+   13859
+  ]
+ },
+ "s2": {
+  "url": "https://api.fqnovel.com/reading/bookapi/book/?aid=1967&version_code=74732&version_name=7.4.7.32&device_id=7501234567890",
+  "headers": {
+   "X-Argus": "z/FTZQ==",
+   "X-Gorgon": "8404e0ef0000ef9a3d8ea29455fc9b69f543f1b9473d3bb63b58",
+   "X-Helios": "jgcAAKcOIQm91iWmZbnX8L5Thzn7CCj2T62wVYKVnrYHX1oy",
+   "X-Khronos": "1700000207",
+   "X-Ladon": "H2EW3w==",
+   "X-Medusa": "yvFTZeK6HK+GhF4m8ET9Se2cnzPFIgABetnaJwAAAUYPGFduY8HGRY8f2FQQzzQFKmMOetNlJWHbXnTAHYD0xhB44DImV8NVWPXvk+MJDETx6JUwuQDI1qIkaPlDEGyKjovUqqXJQiH6NXI8Bjx6G6DrFxDuz85pGbzs8Uw++8ayZanOV0x4SY2E4q+oXvIIbd1CzU2/esWiUqpUfOkO0xqCo4Tl/Xd/thqMECd+aYejzlRHBv9kUNO7TyW3wq9G7LuwMmPlwUJziZEHlpkGgkxQuCzWPxuTXkMYQHKS8Ig2rAyOpuHO98Jhv9esxp3AkS0RSt9EV7aZuflxJmjF+tzXXn28pLuxWaGmjL4+Juh6N7Y+VbrRD7IP0ANWH+Ee0ef2dyrvzBhzZ1V5ZpDvFgeJ/VcNiFgN+QErpkTMWhDMc+y/FnEtR+f11rqzhpodI/+eh+ZsUBPHGjK45QcwD8SoLYz/UkzTuFOQMFImnuOHfScXZgJBmEEY9gpohVjZ4NcF/Q+nTZJzfjKWl9rN9MgwcAC8zvqt/bZQ/zBdPeGnjgT//jAAFkg10qt7DKacuQjoJA/kgl/PFIsCu9GKG/Bii+MW/LMXOonLvHFkR3lXD9K1LS4dwTOnSY1z2yVrO8YXyu516Uoj91DgGO1AKivsB9/vFeqPSWAiCMKaO0tOHcj+s+vUdDud6xLxQare7b/lvNaFKRHIsCXxBLDacYnRv8NjUWIPFcqLUrdlElsQvdV/vdchwM6Ig+QV0uzCp/I2qqFYMbs1UYSFICkxur4p5HkgKERNFygxKnQHHGYejx5A7OfsxvyMYKpa4FnkV1llwxowtEeVmwIH5lVLwNvc3AJF+rSMwWkX0p0hI9AipuMAK6TmOVZZOPe5xhKScQ6E1g5IARYjDs0B9RB0GUJs8rRy+RLsKtzhhV1FgbxCVB2dtA3oJyiN1Ore+2FSAoPuyP//////////AAA="
+  },
+  "rand": [
+   1934,
+   5516,
+   8901,
+   10202
+  ]
+ },
+ "s3": {
+  "url": "https://api.fqnovel.com/reading/bookapi/book/?aid=1967&version_code=74732&version_name=7.4.7.32&device_id=7501234567890",
+  "headers": {
+   "X-Argus": "M/JTZQ==",
+   "X-Gorgon": "8404d06a00004f60e14f4049d6a82388f0af9a929fb557b9cc7e",
+   "X-Helios": "cioAAGBPAM8zh+L/w9AF2FIR1aznUuddQ8J0aB4gf5TLdtBB",
+   "X-Khronos": "1700000307",
+   "X-Ladon": "ACCGcA==",
+   "X-Medusa": "NvJTZR65HK96h14mDEf9SRGfnzNnIAABAZmyEQAEAWgOGKWf+rY4qzVxPLZq+meW0qxKjamBl8zkP1vdt6DlKhD3mUaU0Seu5psd66vXOgKPtgZnOChe/vIT7UOabZ57p98RVdhlO5meetaEJ2FGm9CscRYhf+jHd3+NVwUYk5Nv1dtE6DYn6sT7Bd4XQx9iERwja5xJUGZyKHujIgmqFEtMkISYYw9BhZow276uZojvAjCjXTO2rz+FXI2mFjLztnGnTNQHFe9CqQLDabAR26o1w+9DTnDGxbhovaAqYsfKzJDoYtGEKGhLXFxLa8ItjlG+ZFQPShYwJUqyJlr66GbrQW0g2u/MWKTyfRIHR4lSDtdjPX5yVO56QyDxVW+pORjvJHFA2MRhOg+ZeiqL3yki/t/TZtFBaj2jtS4CjAJZHilulbGU0GYBCKESPvxI4XBG1wopRXIuwvjv/7RlNVVBxQuywJvea5NhBwIwFdFDj7pjFDIae6mOaMgDAXVvsI55bM5TBFE6qmn/qaAjYkEIJO6EVifG3KJAEHdQoInL3KPcnoEQR/cKJ2Iewa7tYWu+Lu8bYKUzhVldrNj+CBsK2uYsKxKjcmehccUgK9Okj8nSThp+GPXVw87DNH0NJFc3axa8cTZ974W9EeZ/UfxyWeGvvr1Jdmc4eaLje8EZnTqbCb3OOy80be/0fjQOvWx77K5avYfPHqOJJbNjnrXj5foBOUMBcfugqCu2cgTHfv0r3m3gEEX18MGAqMWC169//HsVlKzYrZWY9wCotNwWUhVTpNRP2b4bi27II1BYPE8jETdj9o8kuq9yqBLpKIfxmhTC/Da8zu8Yhb6E3yRr6UsFokBR8EmrT+qAzvpWRT6ED/YmTCUaQyoF042aZER4pLPi7Jw+gWJKdWC2O/aoP0Dg/x+Wgl12YY1/KaCqMRGjOp2TiHh0vwmlg8H0scJ1//////////8AAA=="
+  },
+  "rand": [
+   10866,
+   21778,
+   8295,
+   6546
+  ]
+ }
+}

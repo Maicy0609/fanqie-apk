@@ -1,0 +1,21 @@
+JNI_OnLoad -> 0x10006 natives: [('ms/bd/c/k3', 'a', '(IIJLjava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;', '0x10297890')]
+handle 0x28004fb0
+init 0x5000001 -> ('int', 4294967295)
+cfg init again -> ('boolean', True)
+A1 -> {'frametype': '', 'lid': '1394812046', 'signinfo': '98a4a846e3138a22a7e3b98f426e705e...', 'signvalue': 'ce2ee572ba2f45ed166da493fc9c09fa...', 'signversion': '1.0'}
+A2 -> {'frametype': '', 'lid': '1394812046', 'signinfo': 'e0d73280cdb9c374df78b8e432eda5ab...', 'signvalue': 'f6fa702af175cfe9408990c1b5196b04...', 'signversion': '1.0'}
+B url2 -> {'frametype': '', 'lid': '1394812046', 'signinfo': '861b4d7da38ec1adcbdc05567fa68c00...', 'signvalue': 'f1a59836bce7c61c6f20db8b8bdd24a8...', 'signversion': '1.0'}
+C h2 -> {'frametype': '', 'lid': '1394812046', 'signinfo': 'f346a1f5c2ad483dd49d6d016089a902...', 'signvalue': '013ebc69d5898ec87ed622b2a6a2a064...', 'signversion': '1.0'}
+D h=0 -> {}
+E i2=1 -> {'frametype': '', 'lid': '1394812046', 'signinfo': 'f1dea548c7564d423afb62e189a4afed...', 'signvalue': '0b4b85acad12131f6179c3773cdc9f80...', 'signversion': '1.0'}
+F t-url -> {'frametype': '', 'lid': '1394812046', 'signinfo': 'cd3b9fb20dea101f4ab2b96993747fad...', 'signvalue': 'b87e239b5eef851cd08d2320a8b5e5be...', 'signversion': '1.0'}
+
+len signinfo 96 len signvalue 32
+sha256(signinfo bytes) == signvalue ? False
+sha256(signinfo hex)   == signvalue ? False
+sha256(signvalue) ? cc472ab4ad2d990a
+same A1==A2 ? False
+A1==B(url2) ? False
+A1==C(handle2) ? False
+A1==D(handle=0) ? False
+A1==E(i2=1) ? False

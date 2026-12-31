@@ -1,0 +1,12 @@
+# large / extracted / vendored artifacts
+fanqie.apk
+*.zip
+*.log
+__pycache__/
+work/__pycache__/
+work/dex/
+work/jadx/
+work/jadx157/
+work/out*/
+work/libmetasec_ml.so
+work/jni.b64

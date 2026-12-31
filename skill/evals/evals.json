@@ -1,0 +1,35 @@
+{
+  "skill_name": "android-native-jni-reverse",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I have an Android APK with an obfuscated security .so (libmetasec_ml.so style). I need to know which Java method it registers in JNI_OnLoad and drive it offline to call its signing API. Decompilation tools and unicorn are available, no device.",
+      "expected_output": "A short plan + concrete steps: jadx the relevant dex, locate the single native dispatcher method and its class hierarchy, build a Unicorn loader with fake JavaVM/JNIEnv (RegisterNatives capture), then call the native entry with synthesized config."
+    },
+    {
+      "id": 1,
+      "prompt": "My Unicorn emulation of JNI_OnLoad returns 0x10006 fine but RegisterNatives is never called, and later a ldr x8,[x8] with x8=0 faults. I logged FindClass MS and GetStaticMethodID MS.b only. What is likely wrong in my fake JNIEnv?",
+      "expected_output": "GetSuperclass semantics: it must return the real dex superclass chain (MS->q2->k3) rather than Object/0, or the registration branch is skipped; also check JNIInvokeInterface 3 reserved slots / GetEnv index 6 and that method handles are distinct."
+    },
+    {
+      "id": 2,
+      "prompt": "I am driving a native string-decryptor command with fake jbyteArray arguments in Unicorn and every output is the same repeating prefix regardless of the input bytes. Where should I look?",
+      "expected_output": "Check JNI parameter order for array/string region calls: GetByteArrayRegion is (env, arr, start, len, buf) — swapped args make the lib read zeros and XOR a fixed keystream. Validate with a known Java usage plaintext."
+    },
+    {
+      "id": 3,
+      "prompt": "The native signing call works under Unicorn and returns X-Medusa. My Python port copied the v5 SIGN_KEY from a sibling open-source project, but the decrypted AesV5 payload has plain[31] != 1 and re-encrypting does not reproduce the ciphertext. Is the transform wrong?",
+      "expected_output": "No: the SIGN_KEY/derived key is wrong for this APK/version. Verify AES with plain[31]==1 and exact re-encrypt; find the real 32-byte key in native heap (scan for a 32-byte block repeated around le32(nonce)), then check md5 halves for AES key/iv and sm3(key+le32(nonce)+key) for xmxor; only then debug transform."
+    },
+    {
+      "id": 4,
+      "prompt": "A 4-byte base64 header changes every call and seems unrelated to the timestamp. How do I recover its formula offline?",
+      "expected_output": "Single-bit ts basis experiment with fresh processes (ts xor 1<<k) and XOR deltas: if bit k flips only bit k+4 of BE32(header), the formula is ((ts & 0x0fffffff)<<4)^M. Then classify M: vary ts (unchanged => per-call mask), vary heap_ptr/rand_state/fresh process, check parity/counter structure; if M is pointer/PRNG entropy, randomize a mask with same bit layout when porting."
+    },
+    {
+      "id": 5,
+      "prompt": "My emulator returns fixed headers for the same URL but a header changes when I add a query parameter or change host; proto fields and rand outputs stay identical. What does this mean?",
+      "expected_output": "Changing URL length/host/params changes native allocations, shifting pointer-derived entropy used by an internal PRNG; the value is not derived from URL content or decryptable proto fields. Confirm by bumping ld.heap_ptr and observing the same header plus another random prefix change together; treat as native entropy and randomize when porting."
+    }
+  ]
+}
