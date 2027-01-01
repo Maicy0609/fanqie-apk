@@ -157,3 +157,47 @@ X-Ladon = base64( BE_bytes_4(L) )
   2. f13 尾字应换成上述公共 tail 函数。
 - 在剩余 14 个分支补齐前，可采用社区方案：把 `_rticket` 毫秒偏移轮询到 `branch ∈ {5,12}`（目前 `v5.rs` 只轮询 12，可扩展为 5/12），同时修正无 body body_md5 与尾字。
 - 若必须完全不改 query（主链普通接口），则需继续做 VM 字节码/dynamic trace 提取 16 分支参数（方案 B）。
+
+## 9. 三类剩余问题的实测结论
+
+### 9.1 设备注册：native 没有单独的“注册签名链”
+
+- `0x3000001` 只看 URL 的 scheme 以及 query 是否含 `aid`，不按 host/path 区分注册与普通请求。
+- 用本地 Unicorn 对 `device_register` / `app_alert_check` / `registerkey` 三个注册 URL（query 均带 `aid=1967`）实测，返回的是**与普通 API 完全相同的 6 个头**；并且 `work/v041003_verify_registration.py` 对每组样本逐项验证通过：
+  - `X-Argus = base64(LE32(ts))`
+  - `X-Khronos = ts`
+  - `X-Gorgon` 用 1967 的 gorgon 版本/key（`0x040A0300`，`[74,0,22,r1,71,108,0,r0]`）精确匹配
+  - `X-Helios` 用 license `1394812046` + aid `1967` 精确匹配
+  - `X-Ladon` 满足 `base64(BE32(((ts&0x0FFFFFFF)<<4)^M))` 的位结构
+  - `X-Medusa` 用 fanqie 1967 的 `SIGN_KEY` 解出 marker `0x99`、f4=`1967`、f6=`1394812046`、f8=`v04.10.03-ml-android`、f9=`0x08140600`、f21=`624`、env 版本 `v04.10.03.04-bugfix`
+- 因此“注册走注册专属 gorgon、不能套新签”不成立：只要注册 URL 带 `aid`，新签可以直接用同一套 6 头；native 接口不接收 body，也不会生成 `x-ss-stub`（需要由调用方按实际发送 body 计算 MD5 大写）。
+- 官方新版的无 aid 注册请求（不带 6 头）走的是 X-Neptune + `x-ss-stub` 形态，见 9.3。
+- 样本：`work/v041003_registration_samples.json`（含注册 URL、6 头或 X-Neptune、`rand` 序列）。
+
+### 9.2 aid=8662：v5.rs 里的常数就是 8662 的 v04.10.03 app 级常数
+
+- `sign/v5.rs` 的 8662 常量不是“只给播放 profile 用的另一套”，而是 8662 应用本身的 v04.10.03 线格式常数：
+  - `SIGN_KEY = b23c2a470a20d105dc3f8c4438f8272ed46d6c89ffdcdedd5108698d26e9489d`
+  - helios/medusa license = `646637794`
+  - `MAGIC = 2d4b4fca49750d433fb5ae2c226dcc56`
+  - gorgon：version `67503104`（`0x04060400`），key `[0x4a,0x40,0x16,hi,0x47,0x6c,1,lo]`
+  - medusa：marker `0xca`，f2=`5`，f8=`v04.10.03-ml-android`，f9=`0x040a0300`，f21=`312`（zigzag 624）
+- 与 1967 的差异只是 **app profile**（`SIGN_KEY`/license/gorgon 版本与 key 布局/medusa marker 及字段值）；不是“主链 6 头还有另一组没逆过的 SIGN_KEY/license”。
+- 主链 6 头处理 `aid=8662` 的 query 时，应切换到 8662 profile（以上常数），`x-argus`/`x-ladon` 沿用 8662 已验证的 `ARGUS_LICENSE=1611921764` 全 bean 形态即可（项目旧信封/播放门都已在用）。
+- 版本配对注意：`7.4.3.32`/`7.4.5.32` profile 的 field21 用 312 仍可通；`7.4.7.32` 新版网络抓包中 field21 变为 369（zigzag 738），因此 8662 profile 要按 query 的 `version_name`/`version_code` 选择字段，不应把 1967 的 624/f2=10/f9=`0x08140600` 套到 8662。
+- 对 8662 旧 query 袋（如视频详情 `7.1.3.32`、chapter `7.4.5.32`），在未拿到对应版本的 8662 native 字节样本前，保留旧信封作为回退是合理的；但 constants 本身已经齐了，不需要继续逆 `SIGN_KEY`/license。
+
+### 9.3 无 aid 请求：X-Neptune 是配置期生成的确定值，可按 app profile 复现
+
+- `0x3000001` 对合法 scheme 但 query 无 `aid` 的 URL，只返回 `X-Neptune`，不发 6 头；该值与 URL、query、headers、ts、调用次数、`i2` 均无关，在同一 app config 下每次完全一致。
+- 本机 fanqie 1967 v04.10.03 lib：
+  - 合法 URL 无 aid：`X-Neptune: -8|30:40:47:50:51:59:49:39`
+  - 无 scheme：`-7|30:40:47:50:51:59:49:39`
+  - config 初始化失败时：`-11|50:51:59`
+- 8662 官方抓包（无 aid 的 `device_register`）：`X-Neptune: -8|50:51:59:30:40:47:49:39`。两者 8 个 token 完全相同，只是前 6 个 token 循环移位 3 位。
+- 动态追踪确认该后缀在 `0x4000001` config 阶段就已生成（来自 license/config 解析出的 token 池，`.bss` 中在 config 之后才出现 `30/39/40/47/48/49/50/51/59` 等片段），不是 URL 哈希，也不是随机数；因此它是 per-app/profile 的确定常量，可直接按 app profile 表查找。
+- 新签名处理方式：
+  1. query 有 `aid`：走 6 头（按 aid 选 1967 或 8662 profile）。
+  2. query 无 `aid`：返回 `X-Neptune: <profile 常量>`；若有 body，调用方另加 `x-ss-stub = MD5(body).upper()`（native 不做）。
+  3. 需要兼容旧接口时，可按 mode 保留 Legacy 回退；但 native 等价行为已可复现，不再需要“只有一个 Neptune 观测值”的猜测。
+- 复现脚本：`work/probe_neptune3.py`（变化 URL/header/i2 验证稳定性）、`work/v041003_verify_registration.py`（注册与无 aid 验证）。

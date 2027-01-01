@@ -1,0 +1,67 @@
+{
+ "device_register_aid": {
+  "url": "https://log.snssdk.com/service/2/device_register/?_rticket=1700000500123&aid=1967&app_name=novel&device_platform=android&version_code=74732&version_name=7.4.7.32",
+  "headers": {
+   "X-Argus": "+/JTZQ==",
+   "X-Gorgon": "8404f0eb0000125346764a9b63293d86e5b3a3a7f9681e63a2ad",
+   "X-Helios": "30QAAPD57UY86bqozSMnEm+IcE+fomSH5Fh1xqmxsUcQ7ROi",
+   "X-Khronos": "1700000507",
+   "X-Ladon": "H2mBLw==",
+   "X-Medusa": "/vJTZda5HK+yh14mxEf9SdmfnzNHSwABFdmvKBAAgV4LWJspuoXhURKWIbYAghJ1Kr6jLs52Ow72mBt/L6GlmqKmwx+FXdw1LwgH8DBbW2u3+suo4HpUpuw1HAK4PuZ7IIz6iETHViPVtufYnB0y9vad8Npx1hkXYrM1Yzv3oLmcq9C3lXsYr82sJ6tD+2R/9T3HoxlKDjdstEunA0FFDxLOtRcA/R/zuQdBvRSG4dupnVT4wxcdiddA11zb08UGuTr8nei63FSQmFp3B2CV9YjhKzTICp/7PWt7Z+aJ4fd3NswV10wJZp2+Yyl04mXJHdIPuWhiUcPmyZ/52jtBsr164YoiEp/P6bTTsi4ugsC2cr4wpiJ7HeM4V64/+JwmWNjFGmvtV8UwVQD+jq13EAGYTBn8uOaLicwkP53yBP0+sw7zPyDiSLZ15nFN9TdazP+Wd1QcrnU/Kq2oYNyHUAT5hElcHtvwFIRDOiBfIKwDGM/gvkPI9sE3/FTkYV00MP0xjHDNvsxWhPEMI4zwtlq2r+MoO6hZYdQt5JqMPXcXsC/cfwUpSIwpuJSFbCTJDId1u9higo0ax3/exNfCVUXBtywnuJvJnh2f2vdJkqfMzDCuhPX7dFnNcJOhP4/6IV0xQLgV9mlCDRCULJnTw8yDeyne//OTQlfWcuLjLbiJzZDPSRmOOwi9/aJzQk6vs5Ja7zmE2jGr2BgoynxLvVajoABSwCku20MZJHM7AasgUn97/zcRPqNh/TL4RaT0tz4SFB5h0GAn2iaLuy848fB0+GBJ87bu9zqLNBL7Nj4Sp5XGt3vziBszOi15urV3I7r5DYAsMPeV6SaBc5F4GzmhoSzy8DuPrLanblakPY+8c66RW5mVDACQGhVEBF3d5GxD5uTBS7LREIYdErCfaKPvOZu3J5zR7wOizd00N7CG89Il97DGK/PbcSiI5Kb//////////wAA"
+  },
+  "rand": [
+   17631,
+   11313,
+   19271,
+   8335
+  ]
+ },
+ "app_alert_check_aid": {
+  "url": "https://ichannel.snssdk.com/service/2/app_alert_check/?_rticket=1700000500123&aid=1967&device_id=7501234567890&iid=7509876543210&version_code=74732",
+  "headers": {
+   "X-Argus": "YPNTZQ==",
+   "X-Gorgon": "840490b5000035afdf988fe872f8cbc2e5dede726c2b215324da",
+   "X-Helios": "r3AAAGrjsIqPZMYludc8dx/cC8FnbA+7ujBwMSFrXn8GRIPb",
+   "X-Khronos": "1700000608",
+   "X-Ladon": "ABd+sA==",
+   "X-Medusa": "ZfNTZU24HK8phl4mX0b9SUKenzN0FQABLdl9HhAAARIEWFI06k/3Q4GatTAW8m23VU2Qy5YIIjEJXt93NofDjxd8UOfEaG3woGIRFKRiJQ1ghtmEaco5ZTIvS/fAppdAQTmvQUGgkt/DHVSXatT44ARYdlMl/mmyL0fJc2L7KXBA7R3OB1cuZYjnIzB46p5SUbGKFGIC+1upmj7O3+7C/ts0QI7n98IQ5TZHjaWyUcu6ZPQFktjhnD+HzyguXSXI3Kn5aGMQFRyxnhFaVWFf1SiFb1oiNr7WTkWQCEbnQZktUhn+wG4oxAUNigDL4gjNMlS7DYLYXV8GAbRhhggPOf6wJLt3SUpWrbFQTegr/REhmBpfdH92dte4nBVY5dTQqbWyzJfG26fqMAwP8DOwhifvVytlH/RhA29MC+Z159mi1wrzEuAknWu+gVTs4ko/dwZTo1IJJ0gJ9gmwWg1iS4nzJhbQYS/yWwAFdGlUYkebTuz1VpQJ1Kh2NhNnfXVIXD5TmebhgwFei/mIbayXpyesyLQnvxfqp45WKhvv0KBdJXluU/hYjzn8AjuU/7o2fU8g+Bs3OxADQAfhsuaWY1LIIt3ysVM4oFBlk74XNn/LOT3FjV5WaxqULy5yHopluQtxQewCrSzf0zSs3YehcwHrqyMrSlhTeTBOE+vuSouFeSgU4TkZjV6lhdTxmUTZCmDOJOi0PDd9tVqg9vcsbK/OKxOKbgCr1r9E3PlYZ1VLKYrUxO24PywHvojtcGa1uDqfNHKofjWY+6NnhBvupfAyvqvhuuj8jLCEe7V/F3p0U6hMIZKVaeVAKBVl8WBev0XXWGnsA7DkIZygWYW2f1L40z40i4bpvSBh31yhEh2XI9nUxDKunLGFCIXcetaVDZT75Xt/Y0vdG0Qrp3kifz5M2wb2hHa5c+NT8X2LlImDVyFoezRjzuJDa7n//////////wAA"
+  },
+  "rand": [
+   28847,
+   2885,
+   5492,
+   5725
+  ]
+ },
+ "register_key_aid": {
+  "url": "https://reading.snssdk.com/reading/crypt/registerkey?aid=1967&app_name=novelapp&channel=0&device_id=7501234567890&device_platform=android&iid=7509876543210&os_version=0&version_code=6.1.5.32&version_name=6.1.5.32",
+  "headers": {
+   "X-Argus": "w/NTZQ==",
+   "X-Gorgon": "840440320000154ecec7e973d28129163406d72e3c7e11086c6a",
+   "X-Helios": "kxMAABS9Unmb5opQ/StFprg/g9ML4URuD5nphpSdZHynA80Q",
+   "X-Khronos": "1700000707",
+   "X-Ladon": "H1FFHw==",
+   "X-Medusa": "xvNTZe64HK+Khl4m/Eb9SeGenzMWEwABltk1CAAAATALWDu3GoSEZP/kLr1Cx8mEuv+V8lmYAtEFhWzhKXmmTfTHi7Gbpd7xQSP4xddFqfJ9C1L4Pl7GCIiiDTO3embNPnQv5Ym6BV1m637ogkO1zNPybn6RFTYBBNA6tuiHc6azVubz7b3VZZ1a31MST8IIy6pFNJFKk/9jGLYjp24BWtwtpBHIL2IKH10uYOHiKlhG6WsfRI6Mr/bDXMGY/nkeLa4b0QrHGH/DqQ80E+GOgk2I4K0SrcW65WpoBRNaP8MllOv2NEpFHRKfDeuryF7A7nBZrMESEm8lL8vz1btjBSadaHV99Y5kcR06TUUc8Zfl08X74MJ1IE2IGm2BvJkrNrJCmXlKo70C3PYDnEH9+7z2OmNMoW8HU4pKk5P0IPF5VSLgju62rnVPFEFPs4B2M+DhPNrN5W9h7IuIgFm2RRgEFZc4RRzFIQDquhC4JbTvKTKU9eMqazWJeVKy66SLL2oSRbCHH6V0vKCKv9CNk1a3+y2d9ma0613z/mM4ZFeOkMM0R8oKqrB6ILwnh0y8CIIHXuqMKoUB0QR0gxV2DcjLVvZ+xgJIDgiJDPD1g6EqEWgUAgylrFCdU4fJspB0k1RTtVxX21CJevx7hkp6YfWq60sGRFM75pX/Z6jaj7eBC68TfLN9wI9lqm0rWy4rbJdYlHZNtF6BMhFFOYBdKpHDYQCkPwWxPUXsD64azcUG5ylpLNEeBzARVIkyGhEyLZgYZ3hJpo0gHy+WgchLb3LqraHFeynfD2gjMlURh7AeO4BqOBYkTxICOcQeGeozNQ1KXvXeiFEYHBqLtMKSbl0a9UX9cHeWpuTYpg4PAbUIYN5xvhlvQYfO2cdy0rXadwQQ+F1ws2h5E7y5MtK/YS7AQxzA9QB+DHa05OzoxnRqO7M4I81Zfo/1CdIg6GuK1TvZ9+///////////wAA"
+  },
+  "rand": [
+   5011,
+   19148,
+   4886,
+   2069
+  ]
+ },
+ "device_register_nofaid": {
+  "url": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&use_store_region_cookie=1",
+  "headers": {
+   "X-Neptune": "-8|30:40:47:50:51:59:49:39"
+  },
+  "rand": []
+ },
+ "bookapi_noaid": {
+  "url": "https://api.fqnovel.com/reading/bookapi/book/?version_code=74732",
+  "headers": {
+   "X-Neptune": "-8|30:40:47:50:51:59:49:39"
+  },
+  "rand": []
+ }
+}

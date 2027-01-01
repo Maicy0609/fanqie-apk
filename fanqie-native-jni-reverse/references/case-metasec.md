@@ -103,6 +103,23 @@ The 20-byte request fingerprint `f13` is `f13V5Variant(query_sm3, body_md5, ts)`
 - Practical fallback until all 16 are devirtualized: tune `_rticket` milliseconds until
   `branch_iv & 15` is 5 or 12 (community implementations only port those two).
 
+## Registration, no-aid, and app profiles (local Unicorn verified)
+
+- **Registration URLs are not special in native**: `0x3000001` branches only on URL scheme and presence of `aid` in the
+  query. `device_register` / `app_alert_check` / `registerkey` with `aid=1967` return the same six headers as normal
+  API calls, byte-identical under the 1967 profile. Native receives no body and does not emit `x-ss-stub`; callers add
+  `MD5(body)` uppercase themselves. `work/v041003_verify_registration.py` verifies all headers/medusa fields.
+- **No-aid → X-Neptune**: with a valid scheme and no `aid`, native returns only `X-Neptune: -8|<8 colon-hex bytes>`.
+  Deterministic per app/license config, independent of URL/headers/ts/call count; generated during `0x4000001` config
+  from decoded license/config tokens. For fanqie 1967 lib: `-8|30:40:47:50:51:59:49:39`; scheme-less `-7|...`;
+  failed config `-11|50:51:59`. Official 8662 registration capture uses `-8|50:51:59:30:40:47:49:39` (same 8 tokens,
+  first 6 rotated by 3). Treat as per-profile constant.
+- **8662 v04.10.03 profile constants** (already in project `sign/v5.rs`): `SIGN_KEY=b23c2a47…26e9489d`,
+  license `646637794` (helios + medusa f6), MAGIC `2d4b4fca…22dcc56`, gorgon version `67503104` with key
+  `[0x4a,0x40,0x16,hi,0x47,0x6c,1,lo]`, medusa marker `0xca`, f2=5, f9=`0x040a0300`, f21=312 (7.4.3.32/7.4.5.32;
+  7.4.7.32 network capture uses 369) and `ARGUS_LICENSE=1611921764`. These are app-level constants; main-chain six
+  headers for `aid=8662` should select this 8662 profile rather than fanqie 1967 (`1394812046`/`abd3c178…`/marker `0x99`).
+
 ## frameSign (`0x200000A`, args: i2, handle, url)
 
 Returns `String[10]` = 5 pairs: `frametype=""`, `lid="1394812046"`, `signinfo`=96-byte hex,
