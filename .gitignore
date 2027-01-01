@@ -10,3 +10,4 @@ work/jadx157/
 work/out*/
 work/libmetasec_ml.so
 work/jni.b64
+*.html
