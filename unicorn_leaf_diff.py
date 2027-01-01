@@ -170,6 +170,9 @@ class Loader:
         ret = 0
         if name in ('memcpy', 'memmove', '__memcpy_chk'):
             n = x[2]
+            self.all_memcpy = getattr(self, 'all_memcpy', [])
+            if len(self.all_memcpy) < 200000:
+                self.all_memcpy.append((x[0], x[1], n, lr))
             uc.mem_write(x[0], bytes(uc.mem_read(x[1], n)))
             ret = x[0]
         elif name in ('memset', '__memset_chk'):

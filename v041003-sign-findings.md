@@ -3,6 +3,7 @@
 - 对象：`fanqie.apk` 7.4.7.32（com.dragon.read）内 `lib/arm64-v8a/libmetasec_ml.so`。
 - 方法：Unicorn（自写 ELF loader + 假 JavaVM/JNIEnv，见 `work/metasec_emu.py`、`work/loader2.py`）。
 - 结果：**已能驱动 APK 的真实请求签名入口 `k3.a(0x3000001, 0, handle, url, headers[])`，6 个请求头全部可逐字节复现**（4/4 捕获样本，`work/v041003_repro_full.py`）。
+- 补充（第二轮）：X-Medusa 内部 `f13` 20B 请求指纹已解决公共尾字、branch 5/12 两个变体，并定位其余 14 个变体的三族结构与 native VM 入口（详见 §8）。
 
 ## 1. 调用链（已实测）
 
@@ -120,3 +121,39 @@ X-Ladon = base64( BE_bytes_4(L) )
 2. X-Medusa：沿用项目 AesV5/xmxor/外框实现，改动 `marker=0x99`、`SIGN_KEY`、proto 字段常量（f2=10, f9=0x08140600, f21=624, f15 nested, env/JSON 等）。
 3. X-Argus / X-Khronos / X-Helios：直接按 §2 公式；X-Ladon 按 §5.1 公式并随机生成 M（19-bit V + 交替 p），或者若服务端忽略 X-Ladon 则保留旧 BE32(ts) 兼容待实测。
 4. 仍待实机/联网验证：服务端是否接受随机 M 的 X-Ladon；POST body 对 Gorgon 明文第二段 4 字节的影响（以及 X-Ss-Stub 参与方式）。
+
+## 8. 第二轮：X-Medusa 内层 `f13` 求证结果
+
+`f13` 是 X-Medusa protobuf 的 20 字节请求指纹（query SM3 + body MD5 + ts），native 端按
+`branch_iv = get_iv(0x20230928, query_sm3) → body_md5 → le32(ts)` 的 `& 15` 选择 16 个变体之一。
+
+### 8.1 已实测确认
+
+- **无 body（GET）时 `body_md5` 是 16 字节全 0**，不是 `md5(b"")`。用全 0 计算分支：s0=12、s1=2、s2=12、s3=11，与之前判断一致。
+- **公共尾字 4 字节已解决**：对 head 前 8 字节做 APHash 变体（初始 `0x20220420`，偶/奇索引分别异或/取反移位），再 `out[0] &= 0xdb; out[3] ^= 1`。
+  - 4/4 捕获样本尾字全部命中（含 branch 2、11）。
+  - 项目 `v5.rs` 目前使用的旧 `sum_md5`（12 字节、`|4 ^ 0x1000000`）是旧代算法，不适用于 v04.10.03。
+- **branch 12**：`hash_f13_v5` 的 SHA 骨架，s0/s2 前 16 字节逐字节匹配（seed 低 8 位 194 / `0x9d4a97c2`，调度 `[96,1,3,4,0,6,5,2,0,7,7]`）。
+- **branch 5**：MD5 骨架（`f13V5HeadMD5`，常数 IV/FINAL/K/PAD 与旧 branch2/`SV2` 同源），用 native 新采 branch=5 样本验证：head 16B + tail 4B 全部匹配。
+- 已保存 16 个分支的 native f13 样本：`work/f13_native_samples.json`。
+
+### 8.2 16 个 selector 的三族结构（通过截获 VM 的 memcpy 常量表确认）
+
+| family | selector | 共享常数表（.rodata 偏移） | 已知变体 |
+|---|---|---|---|
+| family0（SHA 骨架） | 0,3,6,9,12,15 | INIT 32B @ `0xa6a60`；TT 256B @ `0xa6a80`；64B @ `0xa6b80` | branch 12（seed+调度已知） |
+| family1（待解） | 1,4,7,10,13 | 16B @ `0x666a0`；16B @ `0x66780` | 无 |
+| family2（MD5 骨架） | 2,5,8,11,14 | FINAL 16B @ `0x666d0`；IV 16B @ `0x66720`；K 256B @ `0xa6920`；64B @ `0xa6a20` | branch 5 |
+
+- VM 入口：`0x102aac34`，参数 `(obj, selector, ts)`；`obj+0x10` 指向输入结构
+  `{query_sm3[32], body_md5[16], ts u32, ...}`，输出 20B 写回该结构后部（实测 heap 地址 `0x28016070`）。
+- VM 引擎：`0x1017dafc`，f13 字节码从 `0x100a6d20` 开始；常量表由 VM 通过 libc `memcpy` stub 拷到 stack。
+- **剩余卡点**：其余 14 个分支的每分支参数（family0 的 seed/轮调度、family1 算法参数、family2 的 order/调度）嵌在混淆 VM 字节码的立即数/解码逻辑中，不在 .rodata 明文中；仅靠黑盒输出无法反推。
+
+### 8.3 对项目升级的实际建议
+
+- 项目 `v5.rs` 至少应修两处已确认 bug：
+  1. 无 body 时 `body_md5` 应为 `[0u8;16]`（当前 GET 用 `md5(空)` 会选错分支/算错 f13）。
+  2. f13 尾字应换成上述公共 tail 函数。
+- 在剩余 14 个分支补齐前，可采用社区方案：把 `_rticket` 毫秒偏移轮询到 `branch ∈ {5,12}`（目前 `v5.rs` 只轮询 12，可扩展为 5/12），同时修正无 body body_md5 与尾字。
+- 若必须完全不改 query（主链普通接口），则需继续做 VM 字节码/dynamic trace 提取 16 分支参数（方案 B）。

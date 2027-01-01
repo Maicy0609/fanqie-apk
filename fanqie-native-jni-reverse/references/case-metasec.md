@@ -81,6 +81,28 @@ otherwise only `X-Neptune: -8|30:40:47:50:51:59:49:39` (under fake env). `i2` (0
   not present in any other header/proto field). Observed M has only 19 free bits + a toggle bit p alternating
   with call index. Verified 4/4 samples via `v041003_repro_full.py`.
 
+## X-Medusa field 13 (`f13`) — 16 selector variants
+
+The 20-byte request fingerprint `f13` is `f13V5Variant(query_sm3, body_md5, ts)` selected by
+`get_iv(0x20230928, query_sm3) -> body_md5 -> le32(ts) & 15`. For GET/no-body the native SDK uses
+**16 zero bytes** as `body_md5` (not `md5("")`).
+
+- **Common 4-byte tail**: APHash variant over `head[:8]` (`h=0x20220420`, even/odd index branches),
+  then `out[0] &= 0xdb; out[3] ^= 1`. Verified 4/4 across branches.
+- Implemented/verified variants: **branch 12** (SHA-style; seed low8 `194`/`0x9d4a97c2`, schedule
+  `[96,1,3,4,0,6,5,2,0,7,7]`, tables at .rodata `0xa6a60` INIT32, `0xa6a80` TT256, `0xa6b80` 64B)
+  and **branch 5** (MD5-style; IV/FINAL/K/PAD tables at `0x666d0`, `0x66720`, `0xa6920`, `0xa6a20`).
+- Family structure (confirmed by tracing the VM's libc `memcpy` table copies):
+  selector `% 3 == 0` -> family0 SHA-style (0,3,6,9,12,15); `% 3 == 1` -> family1 (1,4,7,10,13,
+  small tables at `0x666a0`/`0x66780`); `% 3 == 2` -> family2 MD5-style (2,5,8,11,14).
+  Per-variant seeds/schedules/order tables for the other 14 variants are embedded in the obfuscated VM
+  bytecode, not as plain .rodata tables.
+- VM entry seen at `0x102aac34` `(obj, selector, ts)` with input struct at `obj+0x10`
+  `{query_sm3[32], body_md5[16], ts u32}`; VM interpreter `0x1017dafc`, f13 bytecode at `0x100a6d20`.
+  Patching selector arg (x1) in a code hook forces any variant for experiments.
+- Practical fallback until all 16 are devirtualized: tune `_rticket` milliseconds until
+  `branch_iv & 15` is 5 or 12 (community implementations only port those two).
+
 ## frameSign (`0x200000A`, args: i2, handle, url)
 
 Returns `String[10]` = 5 pairs: `frametype=""`, `lid="1394812046"`, `signinfo`=96-byte hex,
@@ -116,6 +138,11 @@ Returns `String[10]` = 5 pairs: `frametype=""`, `lid="1394812046"`, `signinfo`=9
 - **Heap-pointer delta sensitivity**: adding delta to the native heap bump pointer changed the
   unknown mask and gorgon nonce together, identifying them as native entropy (pointer/PRNG) rather
   than request-derived fields; also means per-call values can be randomized when porting.
+- **Intercept libc `memcpy` stub to trace VM table loads**: the obfuscated VM copies constant tables
+  from `.rodata` to stack via the imported `memcpy` (implemented in Python, so Unicorn memory-read
+  hooks don't see it). Logging all `(dst, src, len, lr)` copies and filtering for `.rodata` sources
+  exposes each selector's constant-table addresses; forcing selector arg x1 then groups variants by
+  table sets. Forcing a VM wrapper arg via code hook is also the cheapest way to test variant behavior.
 
 ## Harness fixes that unlocked `0x3000001` (in order of appearance)
 

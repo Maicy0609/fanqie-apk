@@ -1,0 +1,88 @@
+{
+ "query": "aid=1967&version_code=74732&version_name=7.4.7.32&device_id=7501234567890",
+ "query_sm3": "b99a120f18a8f75dbe890080071f8808d1c6ac3123393f4fced7ea1c6df59b11",
+ "body_md5_zeros": "00000000000000000000000000000000",
+ "note": "Native native f13 samples (v04.10.03 fanqie); body absent => 16 zero bytes",
+ "samples": [
+  {
+   "ts": 1700000015,
+   "branch": 0,
+   "f13": "1eec5f1038dc5c69cf4bcc0f20ee5b3090891fa2"
+  },
+  {
+   "ts": 1700000002,
+   "branch": 1,
+   "f13": "3449c28e7245f9fb12c1c4c6a118bd5dd8b1f0de"
+  },
+  {
+   "ts": 1700000021,
+   "branch": 2,
+   "f13": "8cfe8578432029e96cb5c52411b0c9fbda6af959"
+  },
+  {
+   "ts": 1700000024,
+   "branch": 3,
+   "f13": "fda3eab082e78b9b5104960340fadfd9cae2dfdf"
+  },
+  {
+   "ts": 1700000012,
+   "branch": 4,
+   "f13": "59e1480c94544f54edc856916a6e2a875abcd8b1"
+  },
+  {
+   "ts": 1700000001,
+   "branch": 5,
+   "f13": "39a3f9263b3751b9ac4e0f04a9d6f9a383c1bdf4"
+  },
+  {
+   "ts": 1700000022,
+   "branch": 6,
+   "f13": "0bcef795868ca125ce2670cc04efff719234efc1"
+  },
+  {
+   "ts": 1700000013,
+   "branch": 7,
+   "f13": "6be6038bb5b432b357d080c32d1e733c0023500b"
+  },
+  {
+   "ts": 1700000018,
+   "branch": 8,
+   "f13": "674363e8c7786efa1d97c54b9e8a58d55b847896"
+  },
+  {
+   "ts": 1700000009,
+   "branch": 9,
+   "f13": "5fd7fea94961e6efa69bbf00e063f4e741abfb12"
+  },
+  {
+   "ts": 1700000030,
+   "branch": 10,
+   "f13": "173b9c8f1071de88379d8e015d310f01493eb852"
+  },
+  {
+   "ts": 1700000019,
+   "branch": 11,
+   "f13": "7a0d22ba3f91612564c8baa2afbc68a189e04964"
+  },
+  {
+   "ts": 1700000007,
+   "branch": 12,
+   "f13": "9c8f231d7f5ee8734ed05db2f2024a0d88166e9a"
+  },
+  {
+   "ts": 1700000010,
+   "branch": 13,
+   "f13": "51ecde3d0c48dabd1dfc9eca3798b79bd322bdb0"
+  },
+  {
+   "ts": 1700000039,
+   "branch": 14,
+   "f13": "1cf0c082496cebd0ed03e66a02f64cbbcb5e0166"
+  },
+  {
+   "ts": 1700000016,
+   "branch": 15,
+   "f13": "632d13d515959a884287b42bce94780049cabce9"
+  }
+ ]
+}
