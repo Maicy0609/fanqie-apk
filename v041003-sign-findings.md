@@ -201,3 +201,31 @@ X-Ladon = base64( BE_bytes_4(L) )
   2. query 无 `aid`：返回 `X-Neptune: <profile 常量>`；若有 body，调用方另加 `x-ss-stub = MD5(body).upper()`（native 不做）。
   3. 需要兼容旧接口时，可按 mode 保留 Legacy 回退；但 native 等价行为已可复现，不再需要“只有一个 Neptune 观测值”的猜测。
 - 复现脚本：`work/probe_neptune3.py`（变化 URL/header/i2 验证稳定性）、`work/v041003_verify_registration.py`（注册与无 aid 验证）。
+
+## 10. f13 十六分支全解（2027-01-02）
+
+§8 的剩余 14 分支已全部逆出，f13 现可对任意 selector 纯算 byte-exact，
+不再需要 ts 轮询到 {5,12}。统一验证：`work/f13_all_branches.py`
+对 `work/f13_native_samples.json` 十六样本 **16/16 全 20B 匹配**；
+各族另有 oracle 新样本交叉验证（family0 12 例、family1 15 例、
+family2 body 非零+不同 ts）。
+
+### family0（SHA 骨架，0/3/6/9/12/15）
+结构化穷举（调度结构：r1..r7 为 8 槽排列、r8/r9 由缺失槽决定；
+seed 有效低 7 位）+ 静态字节码 seed 提取。参数与完整 seed 见
+`work/f13_family0/CONCLUSION.md`，实现 `work/f13_family0.py`。
+
+### family2（MD5 骨架，2/5/8/11/14）
+VM trace 轮状态对齐：五分支共享骨架/常数/ORDER，每分支仅旋转参数
+R 与消息数组 M[16] 排列两参数（sel2 R=27、5 R=2、8 R=15、11 R=18、
+14 R=17；旋转量全由 ts+R 派生）。报告 `work/f13_family2/vm_trace/REPORT.md`，
+实现 `work/f13_family2/vm_trace/family2_model.py`。
+
+### family1（Whirlpool 类定制变体，1/4/7/10/13）
+512 位状态 8×u64、64B 块大端打包、10 轮、每分支 8 张 256×u64 T 表
+（T1..T7 由 T0 经低 3 位下标置换+rol64 导出）、Miyaguchi-Preneel
+前馈（消息字 perm 错位）、轮常数异或 key[4]；消息 qh||bm||ts_le32
+52B，Whirlpool 式填充 2 块；IV/rc 由 seed（仅低 6 位）与 ts 旋转派生；
+输出 head 为状态字小端字节 [1,3,5,6] 两半异或折叠。T0 表动态提取内嵌
+（A/B 两表 0x666a0/0x66780 为其生成材料，闭式生成公式未逆）。
+结论 `work/f13_family1/CONCLUSION.md`，实现 `work/f13_family1/family1.py`。
